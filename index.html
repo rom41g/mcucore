@@ -483,6 +483,8 @@
     }
 
     function navigate(hash, focusContent) {
+      folderClick.currentTime = 0;
+      folderClick.play().catch(() => { /* Keep navigation available if sound is blocked. */ });
       if (hash !== (location.hash || homeHash)) {
         history.pushState(null, '', hash);
         showSection();
@@ -511,8 +513,6 @@
       link.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
         event.preventDefault();
-        folderClick.currentTime = 0;
-        folderClick.play().catch(() => { /* Keep navigation available if sound is blocked. */ });
         navigate(link.hash, event.detail === 0);
       });
     });
