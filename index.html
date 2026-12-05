@@ -483,14 +483,15 @@
           link.removeAttribute('aria-current');
         }
       });
-      back.disabled = position === 0;
-      forward.disabled = !canGoForward;
-      home.disabled = current === sections[0];
+      const onHome = current === sections[0];
+      back.disabled = onHome || position === 0;
+      forward.disabled = !onHome && !canGoForward;
+      home.disabled = onHome;
       main.scrollTop = 0;
     }
 
     function navigate(hash, focusContent) {
-      if (hash !== location.hash) {
+      if (hash !== (location.hash || '#about')) {
         canGoForward = true;
         history.replaceState(routeState(), '');
         position += 1;
@@ -520,7 +521,10 @@
     // Initial fragment scrolling can happen after the browser finishes loading images.
     window.addEventListener('load', () => { main.scrollTop = 0; }, { once: true });
     back.addEventListener('click', () => history.back());
-    forward.addEventListener('click', () => history.forward());
+    forward.addEventListener('click', event => {
+      if (canGoForward) history.forward();
+      else navigate(links[1].hash, event.detail === 0);
+    });
     home.addEventListener('click', event => navigate('#about', event.detail === 0));
     document.querySelector('.skip-link').addEventListener('click', event => {
       event.preventDefault();
