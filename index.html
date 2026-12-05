@@ -21,12 +21,12 @@
     }
     :root {
       --ui: "MS W98 UI", "MS Sans Serif", "Microsoft Sans Serif", sans-serif;
-      --chrome: #c8c4c5;
+      --chrome: #c0c0c0;
       --paper: #f7f4f3;
       --wine: #72142c;
       --ink: #21171a;
-      --raise: inset 1px 1px #fff, inset -1px -1px #322b2f, inset 2px 2px #e6e1e2, inset -2px -2px #857c80;
-      --sink: inset 1px 1px #675d62, inset -1px -1px #fff;
+      --raise: inset 1px 1px #fff, inset -1px -1px #272427, inset 2px 2px #e8e8e8, inset -2px -2px #808080;
+      --sink: inset 1px 1px #808080, inset -1px -1px #fff, inset 2px 2px #3e393c, inset -2px -2px #dfdfdf;
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { color-scheme: light; background: #1b1015; }
@@ -58,7 +58,7 @@
       padding: 5px;
       gap: 4px;
       background: var(--chrome);
-      box-shadow: var(--raise), 3px 4px #0e080b;
+      box-shadow: var(--raise), 3px 4px #0e080b, 6px 7px #130a0f;
     }
     [data-explorer] .window { height: calc(100dvh - 24px); }
     .title-bar {
@@ -66,26 +66,24 @@
       min-height: 31px; padding: 4px 10px;
       background: linear-gradient(90deg, #430b1a, #8b1935);
       color: #fff; font-weight: bold; font-size: 15px; line-height: 1.25;
+      box-shadow: inset 0 1px #ad4b66, inset 0 -1px #2c0914;
     }
-    .title-mark {
-      width: 10px; height: 10px; margin-inline: 3px; flex: none;
-      background: #ff607f; box-shadow: inset 1px 1px #ffd9df, inset -1px -1px #a50d29;
-      transform: rotate(45deg);
-    }
+    .title-icon { display: block; flex: none; image-rendering: pixelated; }
     .title-key { margin-left: auto; font-size: 13px; font-weight: normal; text-align: right; }
     .toolbar {
       display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
-      padding: 4px 5px;
-      background: #d3ced0;
-      box-shadow: inset 0 1px #f4eff1, inset 0 -1px #9a8f94;
+      padding: 5px 6px;
+      background: var(--chrome); box-shadow: var(--raise);
     }
     .tool {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       min-height: 35px; padding: 4px 11px; border: 0; background: var(--chrome);
-      color: var(--ink); box-shadow: var(--raise); font-size: 14px; cursor: pointer;
+      color: var(--ink); box-shadow: var(--raise);
+      font-size: 14px; font-weight: bold; cursor: pointer;
     }
+    .tool:hover:not(:disabled) { background: #d4d4d4; }
     .tool:active:not(:disabled) { box-shadow: var(--sink); }
-    .tool:disabled { color: #5d5558; cursor: default; }
+    .tool:disabled { color: #535053; text-shadow: 1px 1px #e8e8e8; cursor: default; }
     .tool-icon { width: 13px; height: 13px; background: currentColor; }
     .tool-icon.back, .tool-icon.forward {
       clip-path: polygon(0 50%, 52% 0, 52% 28%, 100% 28%, 100% 72%, 52% 72%, 52% 100%);
@@ -95,6 +93,7 @@
     .address-bar {
       display: flex; align-items: center; gap: 8px; flex: 1 1 240px; min-width: 0; margin-left: 5px; font-size: 14px;
     }
+    .address-bar label { font-weight: bold; }
     .address-bar output {
       flex: 1; min-width: 0; padding: 4px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       background: var(--paper); box-shadow: var(--sink);
@@ -108,20 +107,25 @@
     .folders {
       grid-row: 1 / -1;
       min-width: 0; min-height: 0; overflow: auto;
-      background: #eae5e7; box-shadow: var(--sink);
+      background: #dedbdd; box-shadow: var(--sink);
     }
     .folders-title {
       padding: 5px 12px; font-size: 14px; font-weight: bold;
-      background: #d6cdd1; border-bottom: 1px solid #aa9da3;
+      background: var(--chrome); box-shadow: var(--raise);
     }
-    .nav { display: grid; gap: 3px; padding: 9px 6px 9px 12px; }
+    .nav { display: grid; gap: 4px; padding: 8px; }
     .nav a {
       display: flex; align-items: center; gap: 8px; min-height: 40px;
-      padding: 5px 9px;
-      color: var(--ink); font-size: 15px; line-height: 1.25; text-decoration: none;
+      padding: 5px 9px; background: var(--chrome); box-shadow: var(--raise);
+      color: var(--ink); font-size: 15px; font-weight: bold; line-height: 1.25; text-decoration: none;
     }
-    .nav a:hover { background: #f9f3f5; }
-    .nav a[aria-current="page"] { color: #fff; background: var(--wine); }
+    .nav a:hover { background: #d4d4d4; }
+    .nav a:active { box-shadow: var(--sink); }
+    .nav a[aria-current="page"] {
+      color: #fff; background: var(--wine);
+      box-shadow: inset 1px 1px #240a13, inset -1px -1px #fff,
+        inset 2px 2px #4e0e21, inset -2px -2px #ad6277;
+    }
     .folder-icon {
       flex: 0 0 16px; height: 13px;
       background: linear-gradient(#d89347 0 3px, #ffe2a5 3px 5px, #efb85f 5px);
@@ -172,14 +176,15 @@
     main section { max-width: 960px; margin: 0 auto; }
     section + section { margin-top: 32px; }
     .section-title {
-      margin-bottom: 17px; padding-bottom: 7px; border-bottom: 1px solid #cec0c5;
-      color: var(--wine); font-size: 18px; line-height: 1.35;
+      margin-bottom: 17px; padding: 6px 10px 7px;
+      background: #d9d4d6; box-shadow: var(--raise);
+      color: var(--wine); font-size: 18px; font-weight: bold; line-height: 1.35;
     }
     .statement { margin-bottom: 15px; font-size: clamp(22px, 2.15vw, 35px); line-height: 1.22; }
     .pane p { max-width: 75ch; }
     .pane p + p { margin-top: 12px; }
     .team-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); gap: 12px; }
-    .team-card { padding: 11px 14px; border-left: 3px solid #bca3aa; background: #eae5e6; }
+    .team-card { padding: 11px 14px; background: #e4dfe1; box-shadow: var(--raise); }
     .team-card dt, .genre dt, .identity h3 { margin-bottom: 4px; color: var(--wine); font-weight: bold; }
     .genres { margin-top: 14px; }
     .genre { display: grid; grid-template-columns: 134px 1fr; gap: 12px; padding: 7px 10px; }
@@ -205,7 +210,8 @@
     .footer p { flex: 1; }
     .footer img { flex: none; image-rendering: pixelated; }
     .gif-credit { position: relative; }
-    .gif-credit summary { cursor: pointer; text-decoration: underline; }
+    .gif-credit summary { cursor: pointer; box-shadow: var(--raise); font-weight: bold; }
+    .gif-credit[open] summary { box-shadow: var(--sink); }
     .gif-credit ul {
       position: absolute; z-index: 1; bottom: calc(100% + 4px); right: 0;
       width: min(360px, calc(100vw - 18px)); margin: 0;
@@ -215,7 +221,7 @@
       .window { min-height: 100dvh; margin: 0; padding: 3px; }
       [data-explorer] .window { height: 100dvh; }
       .title-key { display: none; }
-      .toolbar { padding: 3px; }
+      .toolbar { padding: 4px; }
       .tool { min-height: 39px; padding-inline: 8px; gap: 5px; }
       .address-bar { flex-basis: 100%; margin: 0; }
       .workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); }
@@ -226,8 +232,8 @@
       .hero-deco { display: none; }
       .folders { grid-row: 2; }
       .folders-title { display: none; }
-      .nav { display: flex; gap: 2px; padding: 3px; overflow-x: auto; }
-      .nav a { flex: 1 0 auto; justify-content: center; padding: 5px 7px; min-height: 38px; font-size: 13px; }
+      .nav { display: flex; gap: 4px; padding: 4px; overflow-x: auto; }
+      .nav a { flex: 1 0 auto; justify-content: center; padding: 5px 7px; min-height: 40px; font-size: 13px; }
       .nav .folder-icon { display: none; }
       main { padding: 15px; }
       .genre { grid-template-columns: 1fr; gap: 2px; }
@@ -236,6 +242,10 @@
       .nav { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
       .nav a { grid-column: span 2; padding-inline: 3px; }
       .nav a:nth-child(n + 4) { grid-column: span 3; }
+    }
+    @media (max-width: 350px) {
+      .footer { font-size: 12px; }
+      .footer p, .gif-credit summary { gap: 4px; padding-inline: 6px; }
     }
     @media (max-height: 480px) and (max-width: 700px) {
       .title-bar { min-height: 24px; }
@@ -252,7 +262,8 @@
   <a class="skip-link" href="#content">Перейти к содержанию</a>
   <div class="window">
     <header class="title-bar">
-      <span class="title-mark" aria-hidden="true"></span>
+      <!-- Windows 98 hard disk icon: https://cdn.itsthatspicymeme.com/win98-icons/ico/hard_disk_drive.ico -->
+      <img class="title-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAbklEQVR42u2Suw3AMAhEzxGDsZnPm+HJSIXluImRizS5CiE9OD7Ar2OVCEh6FiZZJGBVTcFmBgAuJL3WmoJbayMWAOi9b4FqClN75K6U7QUeDqaZ3l0suxoFdvewjivRfdfBdEIAKPEHfvJD3+oGivsk3jTaO7AAAAAASUVORK5CYII=" width="16" height="16" alt="">
       <span>Проводник mcucore / МГПУ</span>
       <span class="title-key">Music Centre of University</span>
     </header>
@@ -402,7 +413,7 @@
       <p><picture class="status-deco" aria-hidden="true">
   <source media="(prefers-reduced-motion: reduce)" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABOElEQVR42u2W242DMBBFj6M0ACXQAm6FlAAlpIVQQlwCW0JamG2BEtgSZj8Ijxgiggjww0jIWKC510eesY2IYK1VNgoRMf25ARQqVAOM+SONQ26PCoCfslyu6DIy90A1wP06Mpu9mDgDrbhqQGbna+SXS/t+LYrB9y5/CgLWWm1MnIFWvCYwXzxJknaeRNGAXD+/b+IrBKain983cfIdrhGv4g3pFICT73CNGBLoFrsbgWaxuxNYXAXXoiCJonZeluWzt0wTMGaiD4yV1Fh4/3Tizs4noKq4r9ViPEmgNqiqUG0+NrR2Ea9H1DwJeBsxXKUa7qLeHggZEEjj9Yjc03hAYLQPvNu1S8expjfaCdcQH1vc2054EDgIHAQOArsQuN0ceZ7vR+CTO9waBI7TEBFpLpKbPyLCPwLFpGQHHOfxAAAAAElFTkSuQmCC">
   <img src="data:image/gif;base64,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" width="16" height="16" alt="">
-</picture><span>Студенческое сообщество МГПУ</span></p>
+</picture><span>Студенческая организация МГПУ</span></p>
       <details class="gif-credit">
         <summary>GIF-архив</summary>
         <ul>
